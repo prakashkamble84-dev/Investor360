@@ -1,0 +1,8 @@
+{
+  "name": "INVESTOR360",
+  "description": "Private institutional-grade Indian equity research platform for long-term NSE and BSE investors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
