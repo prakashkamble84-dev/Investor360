@@ -8,6 +8,7 @@ import {
   type AuthStatusResponse,
 } from '../../services/api';
 import { submitBetaAccessRequestApi as submitBetaAccessApi } from '../../services/betaApi';
+import { ConfigDiagnosticsPanel } from './ConfigDiagnosticsPanel';
 
 interface PrivateLoginGateProps {
   authStatus: AuthStatusResponse;
@@ -35,6 +36,7 @@ export function PrivateLoginGate({
   const isUnconfigured =
     authStatus.authMode !== 'supabase' || Boolean(authStatus.misconfiguredError);
   const isSetup = !isUnconfigured && authStatus.setupRequired;
+  const [showFullDiagnostics, setShowFullDiagnostics] = useState(isUnconfigured);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -185,6 +187,23 @@ export function PrivateLoginGate({
 
               <div className="text-[11px] text-slate-400">
                 Runtime secrets must be provided in your host environment or local <span className="font-mono text-slate-300">.env</span> file (<span className="font-mono text-slate-300">.env.example</span> is never loaded automatically). In-memory bypasses and fallback secrets remain disabled.
+              </div>
+
+              <div className="pt-1 border-t border-amber-500/20">
+                <button
+                  type="button"
+                  onClick={() => setShowFullDiagnostics((prev) => !prev)}
+                  className="text-[11px] font-medium text-blue-400 hover:text-blue-300"
+                >
+                  {showFullDiagnostics
+                    ? 'Hide Full Configuration Diagnostics'
+                    : 'View Full Configuration Diagnostics'}
+                </button>
+                {showFullDiagnostics ? (
+                  <div className="mt-2.5">
+                    <ConfigDiagnosticsPanel />
+                  </div>
+                ) : null}
               </div>
             </div>
           ) : (

@@ -13,7 +13,10 @@ import {
   revokeSessionRequest,
   type AuthenticatedRequest,
 } from './src/server/auth.ts';
-import { getSafeEnvironmentDiagnostics } from './src/server/envConfig.ts';
+import {
+  buildSafeConfigDiagnosticsResponse,
+  getSafeEnvironmentDiagnostics,
+} from './src/server/envConfig.ts';
 import { DEFAULT_GEMINI_MODEL, getGeminiClient } from './src/server/geminiClient.ts';
 import {
   buildRateLimitKey,
@@ -325,6 +328,12 @@ async function createServer() {
       maintenanceMode: beta.globalMaintenanceMode,
       checkedAt: new Date().toISOString(),
     });
+  });
+
+  // Safe configuration diagnostics endpoint (returns PASS / FAIL / MISSING only, never secret values)
+  app.get('/api/diagnostics/config', (_req: Request, res: Response) => {
+    res.setHeader('Cache-Control', 'no-store');
+    res.json(buildSafeConfigDiagnosticsResponse());
   });
 
   // Private authentication status & session endpoints (no public registration routes)
